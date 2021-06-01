@@ -1,6 +1,4 @@
 
-from __future__ import print_function
-
 import os
 import sys
 if os.name == "posix":
@@ -16,8 +14,8 @@ import utils as ut
 from command import Command
 
 class DCLI:
-	VERSION_MAJOR = 1
-	VERSION_MINOR = 7
+	VERSION_MAJOR = 2
+	VERSION_MINOR = 0
 	VERSION = str(VERSION_MAJOR) + "." + str(VERSION_MINOR)
 
 	def __init__(self, args=[]):
@@ -52,7 +50,7 @@ class DCLI:
 		print()
 
 		while True:
-			command = raw_input("> ")
+			command = input("> ")
 			if command == "exit":
 				self.disconnectDevices()
 				break
@@ -85,7 +83,7 @@ class DCLI:
 			print("No connected devices")
 		else:
 			print("Status:")
-			devices = self.devices.values()
+			devices = list(self.devices.values())
 			devices.sort(key=lambda e: e.getName())
 			if len(params) == 0:
 				for device in devices:
@@ -142,7 +140,7 @@ class DCLI:
 
 	def showCommandList(self):
 		w = ut.getTerminalWidth()
-		commands = self.commands.values()
+		commands = list(self.commands.values())
 		commands.sort(key=lambda e: e.cid)
 		maxLen = ut.getLongestStringLength(self.commands.keys()) # get length of the longest cid
 		for command in commands:

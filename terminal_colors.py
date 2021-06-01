@@ -1,4 +1,6 @@
 
+from __future__ import print_function
+
 import os
 if os.name == "nt": # for Windows
 	import colorama
@@ -14,7 +16,7 @@ BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 
 def printColor(msg, style):
-	print getColoredString(msg, style)
+	print(getColoredString(msg, style))
 
 def getColoredString(msg, style):
 	return style + msg + ENDC
