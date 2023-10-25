@@ -1,5 +1,5 @@
 
-import terminal_colors as tc
+from . import terminal_colors as tc
 
 class Device:
 

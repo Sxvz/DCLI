@@ -8,13 +8,13 @@ import itertools
 	
 from serial.tools import list_ports
 
-import terminal_colors as tc
-import utils as ut
+from . import terminal_colors as tc
+from . import utils as ut
 
-from command import Command
+from .command import Command
 
 class DCLI:
-	VERSION_MAJOR = 2
+	VERSION_MAJOR = 3
 	VERSION_MINOR = 0
 	VERSION = str(VERSION_MAJOR) + "." + str(VERSION_MINOR)
 
@@ -212,21 +212,3 @@ class DCLI:
 		else:
 			for port in ports:
 				print(port)
-
-# example code
-if __name__ == "__main__":
-	from dummy_device import DummyDevice
-
-	print()
-
-	cli = DCLI()
-
-	# Add devices
-	# Dummies
-	dd1 = DummyDevice("1")
-	dd2 = DummyDevice("2")
-	cli.addDevice(dd1)
-	cli.addDevice(dd2)
-	
-	cli.run()
-	

@@ -1,8 +1,7 @@
 
-import terminal_colors as tc
+from . import terminal_colors as tc
 
-from device import Device
-from command import Command
+from .device import Device
 
 class DummyDevice(Device):
 
