@@ -15,7 +15,7 @@ from .command import Command
 
 class DCLI:
 	VERSION_MAJOR = 3
-	VERSION_MINOR = 0
+	VERSION_MINOR = 1
 	VERSION = str(VERSION_MAJOR) + "." + str(VERSION_MINOR)
 
 	def __init__(self, args=[]):
@@ -30,6 +30,7 @@ class DCLI:
 		connectCommand = Command("connect", self, self.connectDevice, "Connect a device with 'connect <device_name>'.")
 		disconnectCommand = Command("disconnect", self, self.disconnectDevice, "Disconnect a device with 'disconnect <device_name>'.")
 		serialListCommand = Command("ports", self, self.listSerialDevices, "Show a list of available serial ports.")
+		loadCommand = Command("load", self, self.runCommandsFromFile, "Run commands from a file. One command per line.")
 
 		self.addCommand(helpCommand)
 		self.addCommand(listCommandsCommand)
@@ -38,6 +39,7 @@ class DCLI:
 		self.addCommand(connectCommand)
 		self.addCommand(disconnectCommand)
 		self.addCommand(serialListCommand)
+		self.addCommand(loadCommand)
 
 	def run(self):
 		self.blurb()
@@ -212,3 +214,16 @@ class DCLI:
 		else:
 			for port in ports:
 				print(port)
+
+	def runCommandsFromFile(self, path):
+		try:
+			fil = open(path, "r")
+			lines = fil.readlines()
+			for line in lines:
+				line = line.rstrip()
+				print("Running '%s'" % line)
+				self.handleCommand(line)
+				print()
+		except Exception as e:
+			print("Error running commands from a file")
+			print(e)
